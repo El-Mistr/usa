@@ -15,23 +15,24 @@
                 <img src="img/fav.jpg" alt="Лого" class="logo">
             </a>
             <ul class="header__list">
-                <li class="header__list">
+                <li class="header__item">
                     <a class="header__list-link active" href="#how-it-works">Авто</a>
                 </li>
-                <li class="header__list">
+                <li class="header__item">
                     <a class="header__list-link" href="#in-transit">Фото</a>
                 </li>
-                <li class="header__list">
+                <li class="header__item">
                     <a class="header__list-link" href="#reviews">Відгуки</a>
                 </li>
-                <li class="header__list">
+                <li class="header__item">
                     <a class="header__list-link" href="#footer">Контакти</a>
                 </li>
             </ul>
             <button class="header__button" type="button" onclick="window.open('https://qdpro.com.ua/uk/calc/cars', '_blank', 'noopener')">КАЛЬКУЛЯТОР МИТНІ</button>
         </nav>
     </div>
-   </header> 
+   </header>
+
    <main>
     <section class="hero" id="how-it-works">
         <div class="hero__container">
@@ -39,48 +40,107 @@
                 <div class="hero__text">
                     <h1 class="hero__title">Як все відбуваеться та яка послідовність</h1>
                     <p class="hero__desc">Уся інформація:Як знайти,як купити,як сплатити ,що за чим робити,як формити та як відремонтувати.Вся ця інформація тут.</p>
-                    <button class="hero__button">Клац ТУТ</button>
-                   </div>
+                    <button class="hero__button" type="button">Клац ТУТ</button>
                 </div>
                 <img class="hero__image" src="img/auto.jpg" alt="Авто із США">
             </div>
+        </div>
     </section>
+
     <section class="feature feature--reverse" id="customs">
-  <div class="feature__container">
-    <img class="feature__image" src="img/auto2.jpg" alt="Автомобіль зі США">
+      <div class="feature__container">
+        <img class="feature__image" src="img/auto2.jpg" alt="Автомобіль зі США">
 
-    <div class="feature__content">
-      <h2 class="feature__title">Порахувати мито</h2>
-      <p class="feature__desc">Орієнтовний розрахунок вартості розмитнення, посилання на калькулятор та підказки щодо оформлення авто.</p>
-      <a class="feature__button" href="https://qdpro.com.ua/uk/calc/cars" target="_blank" rel="noopener">Калькулятор</a>
-    </div>
-  </div>
-</section>
-<section class="feature" id="in-transit">
-  <div class="feature__container">
-    <div class="feature__content">
-      <h2 class="feature__title">Авто в дорозі</h2>
-      <p class="feature__desc">Запропонуємо варіанти, які вже виграні на аукціоні та пливуть до нас. Можна забронювати авто ще до прибуття в порт.</p>
-      <a class="feature__button" href="#transit-list">Переглянути авто</a>
-    </div>
+        <div class="feature__content">
+          <h2 class="feature__title">Порахувати мито</h2>
+          <p class="feature__desc">Орієнтовний розрахунок вартості розмитнення, посилання на калькулятор та підказки щодо оформлення авто.</p>
+          <a class="feature__button" href="https://qdpro.com.ua/uk/calc/cars" target="_blank" rel="noopener">Калькулятор</a>
+        </div>
+      </div>
+    </section>
 
-    <img class="feature__image" src="img/auto3.jpg" alt="Авто в дорозі зі США">
-  </div>
-</section>
+    <section class="feature" id="in-transit">
+      <div class="feature__container">
+        <div class="feature__content">
+          <h2 class="feature__title">Авто в дорозі</h2>
+          <p class="feature__desc">Запропонуємо варіанти, які вже виграні на аукціоні та пливуть до нас. Можна забронювати авто ще до прибуття в порт.</p>
+          <a class="feature__button" href="#transit-list">Переглянути авто</a>
+        </div>
+
+        <img class="feature__image" src="img/auto3.jpg" alt="Авто в дорозі зі США">
+      </div>
+    </section>
   </main>
-<footer class="footer" id="footer">
+
+  <div class="calendar-widget calendar--floating">
+    <section class="clock-card" aria-label="Поточний час і дата">
+      <div class="clock-card__time" data-clock-time>--:--:--</div>
+      <div class="clock-card__date" data-clock-date>—</div>
+    </section>
+
+    <aside class="calendar" aria-label="Календар етапів">
+      <div class="calendar__head">
+        <button class="calendar__nav calendar__prev" type="button" aria-label="Попередній місяць">&#8249;</button>
+        <div class="calendar__month"></div>
+        <button class="calendar__nav calendar__next" type="button" aria-label="Наступний місяць">&#8250;</button>
+      </div>
+
+      <div class="calendar__weekdays">
+        <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Нд</span>
+      </div>
+
+      <div class="calendar__grid"></div>
+    </aside>
+  </div>
+
+  <footer class="footer" id="footer">
     <div class="footer__container">
         <div class="footer__info">
             <p class="footer__title">Cars From USA</p>
             <p class="footer__text">Підбір, доставка та розмитнення авто зі США</p>
         </div>
         <div class="footer__contacts">
-            <a class="footer__link" href="+380000000000">+38000000000</a>
+            <a class="footer__link" href="tel:+380000000000">+38000000000</a>
             <a class="footer__link" href="https://t.me/your_username" target="_blank" rel="noopener">Telegram</a>
         </div>
     </div>
+  </footer>
 
-</footer>
-    <script src="script.js" defer></script>
+  <div class="modal" id="steps-modal">
+    <div class="modal__box">
+      <button class="modal__close" type="button" aria-label="Закрити">&times;</button>
+      <h2 class="modal__title">Як відбувається купівля авто зі США</h2>
+      <ol class="modal__list">
+        <li>Підбір авто на аукціоні та перевірка історії</li>
+        <li>Підраховуемо скільки авто буде коштувати з урахуванням всіх витрат(також можливо підрахувати приблизну ціну ремонту)</li>
+        <li>Приймаємо участь в аукціоні у визначену дату</li>
+        <li>Якщо лот наш ,то оплата інвойсу ,доставка до порту та доставка до Европи.</li>
+        <li>Після прибуття до Европи(скоріш за все Литва) сплачуете розмитненя на своє ПІБ через банк.</li>
+        <li>Робимо довіренність на ввоз авто в Україну на ваше "Особу"</li>
+        <li>При доставці в точку видачі, сплата залишка сумми.</li>
+        <li>Ремонт,сертифікація та допомога в постановці на облі за вашим бажанням сплачуеться окремо.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="modal" id="photo-modal" aria-hidden="true">
+    <div class="modal__box modal__box--gallery">
+      <button class="modal__close" type="button" aria-label="Закрити">&times;</button>
+      <h2 class="modal__title">Фото авто зі США</h2>
+
+      <div class="gallery">
+        <button class="gallery__btn gallery__btn--prev" type="button" aria-label="Попереднє фото">&#8249;</button>
+        <figure class="gallery__stage">
+          <img class="gallery__img" src="img/a41.jpg" alt="Сорі, сервер не грузить" />
+          <figcaption class="gallery__caption"></figcaption>
+        </figure>
+        <button class="gallery__btn gallery__btn--next" type="button" aria-label="Наступне фото">&#8250;</button>
+      </div>
+
+      <div class="gallery__counter">1 / 6</div>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
 </body>
 </html>
