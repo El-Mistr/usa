@@ -817,3 +817,14 @@ ul {
     grid-template-columns: 1fr;
   }
 }
+
+.mileage-converter__input::-webkit-outer-spin-button,
+.mileage-converter__input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.mileage-converter__input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
