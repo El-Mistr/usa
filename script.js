@@ -337,3 +337,44 @@ document.addEventListener('keydown', (event) => {
     statusModal?.classList.remove('is-open');
   }
 });
+
+const floatingWidget = document.querySelector('.calendar-widget.calendar--floating');
+const footerEl = document.querySelector('#footer');
+
+function syncWidgetWithFooter() {
+  if (!floatingWidget || !footerEl) return;
+
+  // На мобильных / статичном режиме ничего не двигаем
+  if (window.innerWidth <= 1180) {
+    floatingWidget.style.transform = '';
+    floatingWidget.style.opacity = '';
+    return;
+  }
+
+  const footerTop = footerEl.getBoundingClientRect().top;
+  const widgetRect = floatingWidget.getBoundingClientRect();
+  const widgetHeight = widgetRect.height;
+  const gap = 16;
+
+  // Базовый центр по вертикали
+  const centeredTop = (window.innerHeight - widgetHeight) / 2;
+  const maxAllowedBottom = footerTop - gap;
+
+  if (centeredTop + widgetHeight > maxAllowedBottom) {
+    const shiftUp = Math.min(
+      centeredTop + widgetHeight - maxAllowedBottom,
+      widgetHeight + gap
+    );
+    floatingWidget.style.transform = `translateY(calc(-50% - ${shiftUp}px))`;
+
+    // Если футер совсем накрыл экран — мягко прячем, чтобы не наезжало на текст
+    floatingWidget.style.opacity = footerTop < 120 ? '0' : '1';
+  } else {
+    floatingWidget.style.transform = 'translateY(-50%)';
+    floatingWidget.style.opacity = '1';
+  }
+}
+
+window.addEventListener('scroll', syncWidgetWithFooter, { passive: true });
+window.addEventListener('resize', syncWidgetWithFooter);
+syncWidgetWithFooter();
