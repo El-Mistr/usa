@@ -78,6 +78,27 @@
       <div class="clock-card__date" data-clock-date>—</div>
     </section>
 
+    <section class="us-zones" aria-label="Час у США">
+      <div class="us-zones__grid">
+        <div class="us-zones__item">
+          <div class="us-zones__city">Нью-Йорк</div>
+          <div class="us-zones__time" data-tz="America/New_York">--:--</div>
+        </div>
+        <div class="us-zones__item">
+          <div class="us-zones__city">Чикаго</div>
+          <div class="us-zones__time" data-tz="America/Chicago">--:--</div>
+        </div>
+        <div class="us-zones__item">
+          <div class="us-zones__city">Денвер</div>
+          <div class="us-zones__time" data-tz="America/Denver">--:--</div>
+        </div>
+        <div class="us-zones__item">
+          <div class="us-zones__city">Лос-Анджелес</div>
+          <div class="us-zones__time" data-tz="America/Los_Angeles">--:--</div>
+        </div>
+      </div>
+    </section>
+
     <aside class="calendar" aria-label="Календар етапів">
       <div class="calendar__head">
         <button class="calendar__nav calendar__prev" type="button" aria-label="Попередній місяць">&#8249;</button>
@@ -91,6 +112,36 @@
 
       <div class="calendar__grid"></div>
     </aside>
+
+    <section class="mileage-converter" aria-label="Конвертер миль у кілометри">
+      <div class="mileage-converter__title">Пробіг: милі ↔ км</div>
+      <div class="mileage-converter__row">
+        <label class="mileage-converter__field">
+          <span>Милі</span>
+          <input
+            class="mileage-converter__input"
+            type="number"
+            inputmode="decimal"
+            min="0"
+            step="any"
+            placeholder="0"
+            data-miles-input
+          />
+        </label>
+        <label class="mileage-converter__field">
+          <span>Км</span>
+          <input
+            class="mileage-converter__input"
+            type="number"
+            inputmode="decimal"
+            min="0"
+            step="any"
+            placeholder="0"
+            data-km-input
+          />
+        </label>
+      </div>
+    </section>
   </div>
 
   <footer class="footer" id="footer">

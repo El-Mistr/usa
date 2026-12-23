@@ -196,3 +196,56 @@ function renderClock() {
 
 renderClock();
 setInterval(renderClock, 1000);
+
+const usZoneEls = document.querySelectorAll('[data-tz]');
+
+function renderUsZones() {
+  if (!usZoneEls.length) return;
+  const now = new Date();
+
+  usZoneEls.forEach((el) => {
+    const timeZone = el.getAttribute('data-tz');
+    if (!timeZone) return;
+
+    el.textContent = new Intl.DateTimeFormat('uk-UA', {
+      timeZone,
+      hour: '2-digit',
+      minute: '2-digit',
+    }).format(now);
+  });
+}
+
+renderUsZones();
+setInterval(renderUsZones, 1000);
+
+// Конвертер миль <-> км
+const KM_PER_MILE = 1.609344;
+const milesInput = document.querySelector('[data-miles-input]');
+const kmInput = document.querySelector('[data-km-input]');
+
+function formatMileage(value) {
+  if (!Number.isFinite(value) || value < 0) return '';
+  return String(Math.round(value * 10) / 10);
+}
+
+milesInput?.addEventListener('input', () => {
+  if (!kmInput) return;
+  const raw = milesInput.value.trim();
+  if (raw === '') {
+    kmInput.value = '';
+    return;
+  }
+  const miles = Number(raw);
+  kmInput.value = Number.isFinite(miles) && miles >= 0 ? formatMileage(miles * KM_PER_MILE) : '';
+});
+
+kmInput?.addEventListener('input', () => {
+  if (!milesInput) return;
+  const raw = kmInput.value.trim();
+  if (raw === '') {
+    milesInput.value = '';
+    return;
+  }
+  const km = Number(raw);
+  milesInput.value = Number.isFinite(km) && km >= 0 ? formatMileage(km / KM_PER_MILE) : '';
+});
