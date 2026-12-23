@@ -792,7 +792,7 @@ ul {
 
 .mileage-converter__input {
   width: 100%;
-  padding: 6px 7px;
+  padding: 6px 8px;
   border-radius: 7px;
   border: 1px solid rgba(255, 255, 255, 0.18);
   background: rgba(255, 255, 255, 0.06);
@@ -806,10 +806,327 @@ ul {
   border-color: var(--orange);
 }
 
-/* На экранах ниже ~760px по высоте отключаем fixed-центрирование, чтобы нижние блоки не обрезались */
-@media (max-height: 760px) and (min-width: 1361px) {
+.mileage-converter__title--sub {
+  margin-top: 8px;
+}
+
+/* Спойлер карти США та Канади */
+.map-spoiler {
+  width: 100%;
+  background: rgba(27, 29, 34, 0.94);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  padding: 5px;
+  color: #ffffff;
+}
+
+.map-spoiler__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 6px 9px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.map-spoiler__toggle:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.map-spoiler__arrow {
+  color: var(--orange);
+  font-size: 12px;
+  transition: transform 0.2s ease;
+}
+
+.map-spoiler__toggle[aria-expanded="true"] .map-spoiler__arrow {
+  transform: rotate(180deg);
+}
+
+.map-spoiler__body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 5px;
+  padding: 0 3px 3px;
+}
+
+.map-spoiler__body[hidden] {
+  display: none;
+}
+
+.map-spoiler__img {
+  display: block;
+  width: 100%;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: zoom-in;
+}
+
+.map-spoiler__zoom {
+  width: 100%;
+  padding: 5px 8px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.map-spoiler__zoom:hover {
+  border-color: var(--orange);
+  background: var(--orange);
+}
+
+/* Кнопка шпаргалки статусів */
+.status-guide {
+  width: 100%;
+  background: rgba(27, 29, 34, 0.94);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  padding: 5px;
+  color: #ffffff;
+}
+
+.status-guide__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 6px 9px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.status-guide__toggle:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.status-guide__arrow {
+  color: var(--orange);
+  font-size: 16px;
+  line-height: 1;
+}
+
+/* Модалка зі статусами */
+.modal__box--status {
+  max-width: 720px;
+}
+
+.status-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.status-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.status-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.status-card__badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.status-card__badge--ok {
+  background: rgba(46, 204, 113, 0.18);
+  color: #6ee7a0;
+  border: 1px solid rgba(46, 204, 113, 0.4);
+}
+
+.status-card__badge--warn {
+  background: rgba(255, 115, 0, 0.18);
+  color: #ffb070;
+  border: 1px solid rgba(255, 115, 0, 0.45);
+}
+
+.status-card__badge--danger {
+  background: rgba(231, 76, 60, 0.18);
+  color: #ff8a80;
+  border: 1px solid rgba(231, 76, 60, 0.45);
+}
+
+.status-card__tag {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.status-card__text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* Єдине чисте позиціонування та розміри віджета */
+.calendar-widget.calendar--floating,
+.calendar-widget.calendar--floating *,
+.calendar-widget.calendar--floating *::before,
+.calendar-widget.calendar--floating *::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.calendar-widget.calendar--floating {
+  position: fixed;
+  top: 50%;
+  right: 16px;
+  left: auto;
+  transform: translateY(-50%);
+  width: min(256px, calc(100vw - 32px));
+  max-height: calc(100dvh - 16px);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  z-index: 90;
+}
+
+.calendar-widget.calendar--floating::-webkit-scrollbar {
+  display: none;
+}
+
+.calendar-widget .clock-card {
+  padding: 8px 12px;
+  border-radius: 10px;
+}
+
+.calendar-widget .clock-card__time {
+  font-size: 20px;
+  line-height: 1.08;
+}
+
+.calendar-widget .clock-card__date {
+  margin-top: 2px;
+  font-size: 10px;
+}
+
+.calendar-widget .us-zones {
+  padding: 7px 9px;
+  border-radius: 10px;
+}
+
+.calendar-widget .us-zones__grid {
+  gap: 5px;
+}
+
+.calendar-widget .us-zones__item {
+  padding: 4px 5px;
+  border-radius: 7px;
+}
+
+.calendar-widget .us-zones__city {
+  font-size: 9px;
+}
+
+.calendar-widget .us-zones__time {
+  margin-top: 1px;
+  font-size: 12px;
+}
+
+.calendar-widget .calendar {
+  padding: 9px 10px;
+  border-radius: 10px;
+}
+
+.calendar-widget .calendar__head {
+  margin-bottom: 5px;
+}
+
+.calendar-widget .calendar__month {
+  font-size: 13px;
+}
+
+.calendar-widget .calendar__nav {
+  width: 24px;
+  height: 24px;
+  font-size: 15px;
+}
+
+.calendar-widget .calendar__weekdays {
+  margin-bottom: 3px;
+  font-size: 9px;
+}
+
+.calendar-widget .calendar__day {
+  height: 22px;
+  font-size: 11px;
+  border-radius: 5px;
+}
+
+.calendar-widget .mileage-converter {
+  padding: 8px 10px;
+  border-radius: 10px;
+}
+
+.calendar-widget .mileage-converter__title {
+  margin-bottom: 4px;
+  font-size: 10px;
+}
+
+.calendar-widget .mileage-converter__field {
+  gap: 2px;
+  font-size: 9px;
+}
+
+@media (max-width: 1180px) {
   .calendar-widget.calendar--floating {
-    top: 84px;
+    position: static;
     transform: none;
+    width: min(360px, calc(100% - 24px));
+    max-height: none;
+    overflow: visible;
+    margin: 20px auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .status-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 1181px) {
+  main,
+  .footer {
+    padding-right: 288px;
   }
 }

@@ -249,3 +249,91 @@ kmInput?.addEventListener('input', () => {
   const km = Number(raw);
   milesInput.value = Number.isFinite(km) && km >= 0 ? formatMileage(km / KM_PER_MILE) : '';
 });
+
+const LITERS_PER_US_GALLON = 3.785411784;
+const gallonsInput = document.querySelector('[data-gallons-input]');
+const litersInput = document.querySelector('[data-liters-input]');
+
+function formatFuel(value) {
+  if (!Number.isFinite(value) || value < 0) return '';
+  return String(Math.round(value * 100) / 100);
+}
+
+gallonsInput?.addEventListener('input', () => {
+  if (!litersInput) return;
+  const raw = gallonsInput.value.trim();
+  if (raw === '') {
+    litersInput.value = '';
+    return;
+  }
+  const gallons = Number(raw);
+  litersInput.value =
+    Number.isFinite(gallons) && gallons >= 0 ? formatFuel(gallons * LITERS_PER_US_GALLON) : '';
+});
+
+litersInput?.addEventListener('input', () => {
+  if (!gallonsInput) return;
+  const raw = litersInput.value.trim();
+  if (raw === '') {
+    gallonsInput.value = '';
+    return;
+  }
+  const liters = Number(raw);
+  gallonsInput.value =
+    Number.isFinite(liters) && liters >= 0 ? formatFuel(liters / LITERS_PER_US_GALLON) : '';
+});
+
+// Спойлер карти США та Канади
+const mapToggleBtn = document.querySelector('[data-map-toggle]');
+const mapBodyEl = document.querySelector('[data-map-body]');
+const mapImgEl = document.querySelector('[data-map-img]');
+const mapZoomBtn = document.querySelector('[data-map-zoom]');
+
+if (mapToggleBtn && mapBodyEl) {
+  mapToggleBtn.addEventListener('click', () => {
+    const isExpanded = mapToggleBtn.getAttribute('aria-expanded') === 'true';
+    mapToggleBtn.setAttribute('aria-expanded', String(!isExpanded));
+    mapBodyEl.hidden = isExpanded;
+  });
+}
+
+function openMapInModal() {
+  if (!photoModal || !photoImg || !mapImgEl) return;
+  photoImg.src = mapImgEl.getAttribute('src') || '';
+  photoImg.alt = mapImgEl.alt || 'Карта США та Канади';
+  if (photoCaption) photoCaption.textContent = 'Карта штатів США та провінцій Канади';
+  if (photoCounter) photoCounter.textContent = 'Карта';
+  photoModal.classList.add('is-open');
+}
+
+mapZoomBtn?.addEventListener('click', openMapInModal);
+mapImgEl?.addEventListener('click', openMapInModal);
+
+const statusModal = document.querySelector('#status-modal');
+const openStatusModalBtn = document.querySelector('[data-open-status-modal]');
+const closeStatusModalBtn = statusModal?.querySelector('.modal__close');
+
+if (statusModal && openStatusModalBtn) {
+  openStatusModalBtn.addEventListener('click', () => {
+    statusModal.classList.add('is-open');
+  });
+
+  closeStatusModalBtn?.addEventListener('click', () => {
+    statusModal.classList.remove('is-open');
+  });
+
+  statusModal.addEventListener('click', (event) => {
+    if (event.target === statusModal) {
+      statusModal.classList.remove('is-open');
+    }
+  });
+}
+
+// Закриття модалок по клавіші Esc
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    modal?.classList.remove('is-open');
+    photoModal?.classList.remove('is-open');
+    statusModal?.classList.remove('is-open');
+  }
+});

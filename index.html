@@ -113,7 +113,7 @@
       <div class="calendar__grid"></div>
     </aside>
 
-    <section class="mileage-converter" aria-label="Конвертер миль у кілометри">
+    <section class="mileage-converter" aria-label="Конвертер пробігу та палива">
       <div class="mileage-converter__title">Пробіг: милі ↔ км</div>
       <div class="mileage-converter__row">
         <label class="mileage-converter__field">
@@ -140,6 +140,60 @@
             data-km-input
           />
         </label>
+      </div>
+
+      <div class="mileage-converter__title mileage-converter__title--sub">Паливо: галони ↔ л</div>
+      <div class="mileage-converter__row">
+        <label class="mileage-converter__field">
+          <span>Галони (US)</span>
+          <input
+            class="mileage-converter__input"
+            type="number"
+            inputmode="decimal"
+            min="0"
+            step="any"
+            placeholder="0"
+            data-gallons-input
+          />
+        </label>
+        <label class="mileage-converter__field">
+          <span>Літри</span>
+          <input
+            class="mileage-converter__input"
+            type="number"
+            inputmode="decimal"
+            min="0"
+            step="any"
+            placeholder="0"
+            data-liters-input
+          />
+        </label>
+      </div>
+    </section>
+
+    <section class="status-guide" aria-label="Шпаргалка по стану авто">
+      <button class="status-guide__toggle" type="button" data-open-status-modal>
+        <span>Статуси аукціону (Copart / IAAI)</span>
+        <span class="status-guide__arrow" aria-hidden="true">&#8250;</span>
+      </button>
+    </section>
+
+    <section class="map-spoiler" aria-label="Карта США та Канади">
+      <button class="map-spoiler__toggle" type="button" data-map-toggle aria-expanded="false">
+        <span>Карта США і Канади</span>
+        <span class="map-spoiler__arrow" aria-hidden="true">&#9662;</span>
+      </button>
+
+      <div class="map-spoiler__body" data-map-body hidden>
+        <img
+          class="map-spoiler__img"
+          src="img/maps.jpeg"
+          alt="Карта штатів США та провінцій Канади"
+          data-map-img
+        />
+        <button class="map-spoiler__zoom" type="button" data-map-zoom>
+          Відкрити велику карту
+        </button>
       </div>
     </section>
   </div>
@@ -171,6 +225,63 @@
         <li>При доставці в точку видачі, сплата залишка сумми.</li>
         <li>Ремонт,сертифікація та допомога в постановці на облік за вашим бажанням сплачуеться окремо.</li>
       </ol>
+    </div>
+  </div>
+
+  <div class="modal" id="status-modal" aria-hidden="true">
+    <div class="modal__box modal__box--status">
+      <button class="modal__close" type="button" aria-label="Закрити">&times;</button>
+      <h2 class="modal__title">Шпаргалка: статуси та документи (Copart / IAAI)</h2>
+
+      <div class="status-cards">
+        <div class="status-card">
+          <div class="status-card__head">
+            <span class="status-card__badge status-card__badge--ok">Run &amp; Drive</span>
+            <span class="status-card__tag">Стан авто</span>
+          </div>
+          <p class="status-card__text">Авто заводиться, перемикається передача та воно проїжджає вперед/назад по майданчику аукціону. Це не гарантія ідеального стану, але мотор і КПП живі.</p>
+        </div>
+
+        <div class="status-card">
+          <div class="status-card__head">
+            <span class="status-card__badge status-card__badge--warn">Enhanced Vehicles</span>
+            <span class="status-card__tag">Стан авто</span>
+          </div>
+          <p class="status-card__text">Аукціон підготував машину до продажу (помили, почистили, підкачали колеса), але заводитись і їхати вона <strong>не зобов’язана</strong>.</p>
+        </div>
+
+        <div class="status-card">
+          <div class="status-card__head">
+            <span class="status-card__badge status-card__badge--warn">Engine Start</span>
+            <span class="status-card__tag">Стан авто</span>
+          </div>
+          <p class="status-card__text">Двигун запускається на холостих, але чи їде авто (коробка, ходова, приводи) — не підтверджено.</p>
+        </div>
+
+        <div class="status-card">
+          <div class="status-card__head">
+            <span class="status-card__badge status-card__badge--ok">Clean Title</span>
+            <span class="status-card__tag">Документи</span>
+          </div>
+          <p class="status-card__text">Чистий тайтл — авто не списувалось страховою компанією. Найпростіший варіант для покупки й подальшого продажу.</p>
+        </div>
+
+        <div class="status-card">
+          <div class="status-card__head">
+            <span class="status-card__badge status-card__badge--warn">Salvage Title</span>
+            <span class="status-card__tag">Документи</span>
+          </div>
+          <p class="status-card__text">Авто списане страховою після ДТП/пошкоджень, але його <strong>можна відновити</strong> та поставити на облік в Україні.</p>
+        </div>
+
+        <div class="status-card">
+          <div class="status-card__head">
+            <span class="status-card__badge status-card__badge--danger">Non-Repairable</span>
+            <span class="status-card__tag">Документи</span>
+          </div>
+          <p class="status-card__text">«Не підлягає відновленню» — тільки на запчастини. Офіційно зареєструвати для їзди дорогами не можна.</p>
+        </div>
+      </div>
     </div>
   </div>
 
