@@ -828,3 +828,40 @@ ul {
   -moz-appearance: textfield;
   appearance: textfield;
 }
+
+.hero__image,
+.feature__image {
+  height: auto;
+  max-height: 340px;
+  object-fit: contain;
+}
+
+/* Чёткая шахматка на мобильных без «склейки» двух фото подряд */
+@media (max-width: 768px) {
+  .hero__text {
+    order: 1;
+  }
+
+  .hero__image {
+    order: 2;
+    max-height: 240px;
+  }
+
+  .feature--reverse .feature__image {
+    order: 1;
+    max-height: 240px;
+  }
+
+  .feature--reverse .feature__content {
+    order: 2;
+  }
+
+  .feature:not(.feature--reverse) .feature__content {
+    order: 1;
+  }
+
+  .feature:not(.feature--reverse) .feature__image {
+    order: 2;
+    max-height: 240px;
+  }
+}
