@@ -865,3 +865,36 @@ ul {
     max-height: 240px;
   }
 }
+
+@media (max-width: 768px) {
+  .hero__content,
+  .feature__container {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  /* 1. Hero: текст, затем красное авто */
+  .hero__text {
+    order: 1;
+  }
+  .hero__image {
+    order: 2;
+  }
+
+  /* 2. Customs (.feature--reverse): сначала карточка «Порахувати мито», затем серое авто */
+  .feature--reverse .feature__content {
+    order: 1;
+  }
+  .feature--reverse .feature__image {
+    order: 2;
+  }
+
+  /* 3. In-transit (.feature): текст, затем синее авто */
+  .feature:not(.feature--reverse) .feature__content {
+    order: 1;
+  }
+  .feature:not(.feature--reverse) .feature__image {
+    order: 2;
+  }
+}
